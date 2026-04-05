@@ -1,0 +1,106 @@
+{
+  "name": "web-agent",
+  "version": "1.0.0",
+  "description": "WebAgent — AI-powered web agent platform",
+  "main": "out/main/index.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "predev": "pkill -f 'WebAgent.app' 2>/dev/null; pkill -f 'electron.*out/main' 2>/dev/null; exit 0",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false",
+    "build:mac": "npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --mac",
+    "build:unpack": "npm run build && CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --dir",
+    "dev:app": "pkill -f 'electron-vite' 2>/dev/null; npm run build:unpack && open dist/mac-arm64/WebAgent.app",
+    "postinstall": "electron-builder install-app-deps && npx @electron/rebuild -f -w better-sqlite3",
+    "tauri:dev": "npx tauri dev",
+    "tauri:build": "npx tauri build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.82.0",
+    "@tailwindcss/vite": "^4.2.2",
+    "@tauri-apps/api": "^2.0.1",
+    "better-sqlite3": "^12.8.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.2",
+    "lucide-react": "^0.454.0",
+    "pdf-parse": "^2.4.5",
+    "playwright": "^1.59.1",
+    "tailwind-merge": "^2.5.4",
+    "tailwindcss": "^4.2.2",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-prettier": "^2.0.0",
+    "@electron-toolkit/eslint-config-ts": "^2.0.0",
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "@radix-ui/react-dropdown-menu": "^2.1.2",
+    "@radix-ui/react-scroll-area": "^1.2.1",
+    "@radix-ui/react-separator": "^1.1.0",
+    "@radix-ui/react-slot": "^1.1.0",
+    "@tauri-apps/cli": "^2.0.0-rc.18",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.13",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "drizzle-kit": "^0.32.0",
+    "electron": "^41.1.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^3.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  },
+  "build": {
+    "appId": "com.webagent.app",
+    "productName": "WebAgent",
+    "afterPack": "./scripts/afterPack.js",
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*",
+      "node_modules/@anthropic-ai/**/*",
+      "node_modules/playwright/**/*",
+      "node_modules/playwright-core/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "minimumSystemVersion": "12.0",
+      "type": "development",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": "build/Info.plist"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 410,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 150,
+          "type": "file"
+        }
+      ]
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    }
+  }
+}

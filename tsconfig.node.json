@@ -1,0 +1,10 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.node.json",
+  "include": ["electron/**/*", "electron.vite.config.ts"],
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "out",
+    "baseUrl": ".",
+    "paths": { "@/*": ["electron/*"] }
+  }
+}
